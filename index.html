@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08131d">
+  <title>Чистая карта — Genshin Exploration</title>
+  <meta name="description" name="desc" content="Профессиональная зачистка карты Genshin Impact и сбор 100% локаций.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!--
+  THESIS: сайт — интерактивный атлас услуг по исследованию Тейвата.
+  OWN-WORLD: графит, тёплая бумага, золото и малые красные отметки; контурная карта и навигационные вкладки.
+  STORY: игрок выбирает услугу, отдельно смотрит цены и открывает справочные разделы.
+  FIRST VIEWPORT: карта и Путешественники знакомят с услугой; вкладки переключают независимые разделы.
+  FORM: сайт-атлас с переключаемыми панелями, внутренними вкладками услуг и Telegram только как контакт.
+  -->
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Чистая карта — на главную">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="M20 3 34 11v18l-14 8L6 29V11Z"/><path d="m20 3 7 19-7 15-7-15Z"/><path d="M6 11l14 11 14-11M13 22l7 5 7-5"/></svg>
+      </span>
+      <span>Чистая карта</span>
+    </a>
+    <nav class="site-tabs" role="tablist" aria-label="Разделы сайта">
+      <button class="site-tab active" id="nav-services" type="button" role="tab" aria-selected="true" aria-controls="view-services" data-view="services">Услуги</button>
+      <button class="site-tab" id="nav-pricing" type="button" role="tab" aria-selected="false" aria-controls="view-pricing" data-view="pricing">Цены</button>
+      <button class="site-tab" id="nav-process" type="button" role="tab" aria-selected="false" aria-controls="view-process" data-view="process">Как это работает</button>
+      <button class="site-tab" id="nav-faq" type="button" role="tab" aria-selected="false" aria-controls="view-faq" data-view="faq">Вопросы</button>
+    </nav>
+    <a class="telegram-link" href="https://t.me/Manieraprofessionale" target="_blank" rel="noreferrer">
+      <span class="telegram-icon" aria-hidden="true">↗</span>
+      Telegram
+    </a>
+  </header>
+
+  <main id="top">
+    <section class="hero view-intro" aria-labelledby="hero-title">
+      <div class="map-stage" aria-label="Топографическая карта мира">
+        <div class="map-grid"></div>
+        <div class="travelers" aria-label="Дизайн Путешественницы и Путешественника">
+          <figure class="traveler traveler-a">
+            <img src="assets/lumine.png" alt="Путешественница Люмин">
+          </figure>
+          <figure class="traveler traveler-b">
+            <img src="assets/aether.png" alt="Путешественник Итер">
+          </figure>
+        </div>
+        <svg class="map-lines" viewBox="0 0 900 720" role="img" aria-label="Контурная карта маршрута">
+          <g fill="none" stroke="currentColor">
+            <path d="M-40 530C80 462 112 330 218 302c105-28 112-134 245-122 146 14 173 137 302 96 63-20 118-71 182-130"/>
+            <path d="M-20 572c130-74 172-196 268-220 126-32 123-142 247-128 128 14 185 126 313 71 68-29 111-69 152-112"/>
+            <path d="M-10 617c129-86 203-200 302-224 106-26 142-140 247-134 121 7 174 115 300 74 72-24 124-66 166-105"/>
+            <path d="M80 720c64-112 139-170 236-203 130-44 171-127 279-128 82-1 137 49 221 31"/>
+            <path d="M170 720c16-91 103-154 205-180 144-36 190-133 281-129 72 3 111 46 180 29"/>
+            <path d="M270 720c0-74 70-119 142-142 149-47 197-122 277-128 55-4 84 23 129 15"/>
+            <path d="M371 720c-10-46 41-89 83-111 126-64 168-103 231-114 34-6 61 5 91-2"/>
+          </g>
+          <g class="map-dots" fill="currentColor">
+            <circle cx="222" cy="302" r="5"/><circle cx="463" cy="180" r="5"/>
+            <circle cx="688" cy="276" r="5"/><circle cx="407" cy="516" r="5"/>
+            <circle cx="755" cy="470" r="5"/>
+          </g>
+        </svg>
+        <div class="route-line" aria-hidden="true">
+          <span class="route-dot dot-a"></span>
+          <span class="route-dot dot-b"></span>
+          <span class="route-dot dot-c"></span>
+        </div>
+        <div class="coordinate coord-top">30° N / 118° E</div>
+        <div class="coordinate coord-side">REGION 04</div>
+        <div class="exploration-note">
+          <span>Маршрут построен</span>
+          <strong>100%</strong>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="status"><span></span>Принимаю новые заявки</p>
+        <h1 id="hero-title">Зачищу карту.<br><em>До последнего сундука.</em></h1>
+        <p class="lede">Исследование Genshin Impact по реальному маршруту: сундуки, ресурсы, телепорт-пункты, местные легенды и задания мирового уровня.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="https://t.me/Manieraprofessionale" target="_blank" rel="noreferrer">
+            Обсудить зачистку
+            <span aria-hidden="true">↗</span>
+          </a>
+          <button class="text-button" type="button" data-open-view="services">Посмотреть услуги <span aria-hidden="true">↓</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ticker view-intro" aria-label="Виды работ">
+      <div class="ticker-track">
+        <span>Сундуки</span><i></i><span>Анемокулы</span><i></i><span>Геокулы</span><i></i><span>Фульвины</span><i></i><span>Телепорты</span><i></i><span>Ресурсы</span>
+        <span aria-hidden="true">Сундуки</span><i aria-hidden="true"></i><span aria-hidden="true">Анемокулы</span><i aria-hidden="true"></i><span aria-hidden="true">Геокулы</span><i aria-hidden="true"></i><span aria-hidden="true">Фульвины</span><i aria-hidden="true"></i><span aria-hidden="true">Телепорты</span><i aria-hidden="true"></i><span aria-hidden="true">Ресурсы</span>
+      </div>
+    </section>
+
+    <section class="services site-view active" id="view-services" role="tabpanel" aria-labelledby="nav-services" data-view-panel="services">
+      <div class="section-heading">
+        <p>Выбери формат</p>
+        <h2 id="services-title">Каждая точка<br>станет отмеченной.</h2>
+      </div>
+      <div class="service-list">
+        <div class="service-tabs" role="tablist" aria-label="Виды услуг">
+          <button class="service-tab active" id="tab-map" type="button" role="tab" aria-selected="true" aria-controls="panel-map" data-tab="map">
+            <span>01</span>
+            Зачистка карты
+          </button>
+          <button class="service-tab" id="tab-farm" type="button" role="tab" aria-selected="false" aria-controls="panel-farm" data-tab="farm">
+            <span>02</span>
+            Фарм ресурсов
+          </button>
+          <button class="service-tab" id="tab-custom" type="button" role="tab" aria-selected="false" aria-controls="panel-custom" data-tab="custom">
+            <span>03</span>
+            Что вам нужно
+          </button>
+        </div>
+        <div class="service-panels">
+          <article class="service-panel active" id="panel-map" role="tabpanel" aria-labelledby="tab-map" data-panel="map">
+            <p class="panel-kicker">Карты и регионы</p>
+            <h3>Закрою нужное место полностью</h3>
+            <p>Одно место региона — 200 ₽. Зачистка целого региона — 900 ₽.</p>
+            <div class="panel-tags"><span>Сундуки</span><span>Телепорты</span><span>Ресурсы</span></div>
+          </article>
+          <article class="service-panel" id="panel-farm" role="tabpanel" aria-labelledby="tab-farm" data-panel="farm" hidden>
+            <p class="panel-kicker">Добыча</p>
+            <h3>Фарм ресурсов бесплатно</h3>
+            <p>Боссы, артефакты, добыча материалов и нужные предметы.</p>
+            <div class="panel-tags"><span>Боссы</span><span>Артефакты</span><span>Материалы</span></div>
+          </article>
+          <article class="service-panel" id="panel-custom" role="tabpanel" aria-labelledby="tab-custom" data-panel="custom" hidden>
+            <p class="panel-kicker">Индивидуально</p>
+            <h3>Соберём задачу под вас</h3>
+            <p>Сундуки, осколки, моргалы или отдельный список действий. Цена обсуждается и торгуется.</p>
+            <div class="panel-tags"><span>Любая задача</span><span>По договорённости</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing site-view" id="view-pricing" role="tabpanel" aria-labelledby="nav-pricing" data-view-panel="pricing" hidden>
+      <div class="pricing-heading">
+        <p>Прайс зачистки</p>
+        <h2 id="pricing-title">Плата за результат.</h2>
+      </div>
+      <div class="price-list">
+        <article class="price-item">
+          <span>Одно место региона</span>
+          <strong>200 ₽</strong>
+        </article>
+        <article class="price-item featured">
+          <span>Зачистка всего региона</span>
+          <strong>900 ₽</strong>
+        </article>
+        <article class="price-item">
+          <span>Фарм ресурсов</span>
+          <strong>Бесплатно</strong>
+        </article>
+        <article class="price-item">
+          <span>Отдельная задача</span>
+          <strong class="price-negotiable">Договоримся</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="process site-view" id="view-process" role="tabpanel" aria-labelledby="nav-process" data-view-panel="process" hidden>
+      <div class="process-title">
+        <p>Как проходит работа</p>
+        <h2 id="process-title">Короткий маршрут.<br>Чёткий результат.</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <span>01</span>
+          <div><h3>Задача</h3><p>Напиши, что нужно закрыть и на каких регионах остановиться.</p></div>
+        </li>
+        <li>
+          <span>02</span>
+          <div><h3>Маршрут</h3><p>Согласуем объём, сроки и формат отчёта.</p></div>
+        </li>
+        <li>
+          <span>03</span>
+          <div><h3>Результат</h3><p>Получишь выполненную задачу и фото отчёт по ключевым этапам.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="faq site-view" id="view-faq" role="tabpanel" aria-labelledby="nav-faq" data-view-panel="faq" hidden>
+      <h2 id="faq-title">Вопросы по экспедиции</h2>
+      <div class="faq-list">
+        <details>
+          <summary>Какие регионы можно зачистить?<span>+</span></summary>
+          <p>Любые доступные локации вашего аккаунта. Подробности обсудим в Telegram и составим маршрут только для нужного региона.</p>
+        </details>
+        <details>
+          <summary>Можно ли выбрать только одно направление?<span>+</span></summary>
+          <p>Да. Можно зачистить одно место за 200 ₽, закрыть весь регион за 900 ₽ или выполнить отдельный список задач.</p>
+        </details>
+        <details>
+          <summary>Как узнать срок и цену?<span>+</span></summary>
+          <p>Стоимость и сроки зависят от объёма и региона. Напишите @Manieraprofessionale с перечислением задач — отвечу с точной оценкой.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="final-cta view-intro">
+      <p>Следующая точка — у тебя</p>
+      <h2>Договоримся о<br>маршруте в Telegram.</h2>
+      <a href="https://t.me/Manieraprofessionale" target="_blank" rel="noreferrer">@Manieraprofessionale <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <p>Чистая карта © 2026</p>
+    <a href="https://t.me/Manieraprofessionale" target="_blank" rel="noreferrer">Telegram</a>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
