@@ -558,6 +558,13 @@ h1 em {
   font-weight: normal;
   letter-spacing: -0.04em;
 }
+.price-detail { display: grid; gap: 12px; }
+.price-time {
+  max-width: 260px;
+  color: #55564f;
+  font-size: 12px;
+  line-height: 1.5;
+}
 .price-item .price-negotiable {
   font-size: clamp(30px, 3vw, 44px);
   color: var(--red);
